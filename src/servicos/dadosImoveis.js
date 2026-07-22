@@ -304,6 +304,43 @@ export const catalogoImoveis = [
     imagem: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
     finalidade: "Comprar",
     tags: ["CASA", "VENDA"]
+  },
+  {
+    id: 200,
+    titulo: "Penthouse Vista Maravilhosa",
+    bairro: "Alphaville",
+    localizacao: "Alphaville, Barueri",
+    endereco: "Alameda Rio Negro, 1030 - Alphaville Industrial, Barueri - SP",
+    precoVal: 4850000,
+    preco: "R$ 4.850.000",
+    condominio: "R$ 1.800",
+    iptu: "R$ 620/mês",
+    locacao: "R$ 15.000/mês",
+    quartos: 3,
+    banheiros: 4,
+    vagas: 3,
+    area: 320,
+    imagem: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+    finalidade: "Comprar",
+    tipo: "Apartamentos",
+    tags: ["COBERTURA", "VENDA"],
+    imagensCarrossel: [
+      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+    ],
+    comodidades: [
+      { nome: "Gym", ativa: true },
+      { nome: "Pool", ativa: true },
+      { nome: "Pet Place", ativa: true },
+      { nome: "Coworking", ativa: true },
+      { nome: "24h Security", ativa: true },
+      { nome: "Party Room", ativa: true },
+      { nome: "BBQ", ativa: true },
+      { nome: "3 Vagas", ativa: true }
+    ],
+    descricao: "Exclusividade e sofisticação no coração de Alphaville. Este apartamento de alto padrão oferece uma vista panorâmica inigualável da região, com acabamentos em mármore importado, automação residencial completa e uma planta inteligente que prioriza o conforto e a privacidade dos moradores. A área social integra o living à varanda gourmet de forma fluida, perfeita para receber convidados. São 3 suítes amplas, sendo a master com walk-in closet e banheiro com cuba dupla."
   }
 ];
 

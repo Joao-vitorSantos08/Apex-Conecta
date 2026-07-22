@@ -282,9 +282,9 @@ export const CatalogoImoveis = () => {
                     <span className="text-base font-extrabold text-[#0A2540]">
                       {imovel.preco}
                     </span>
-                    <button className="px-3.5 py-1.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded transition-colors cursor-pointer">
+                    <Link to={`/imovel/${imovel.id}`} className="px-3.5 py-1.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded transition-colors cursor-pointer inline-flex items-center">
                       Ver Detalhes
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

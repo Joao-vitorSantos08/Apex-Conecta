@@ -149,9 +149,10 @@ export const PaginaInicial = () => {
           {/* Grid/Carrossel de Imóveis (3 Cards por Visão) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {colecoesImoveis.slice(indiceCarrossel, indiceCarrossel + 3).map((imovel) => (
-              <div
+              <Link
                 key={imovel.id}
-                className="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-lg cursor-pointer transform transition-all duration-300 hover:-translate-y-1.5"
+                to={`/imovel/${imovel.id}`}
+                className="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-lg cursor-pointer transform transition-all duration-300 hover:-translate-y-1.5 block"
               >
                 {/* Imagem de Fundo do Card */}
                 <img
@@ -199,7 +200,7 @@ export const PaginaInicial = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
