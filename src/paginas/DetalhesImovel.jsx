@@ -197,10 +197,10 @@ export const DetalhesImovel = () => {
 
               {/* Botão de Agendar Visita (Tom Verde Escuro do Stitch) */}
               <div className="pt-2">
-                <button className="w-full py-3.5 bg-[#006B5A] hover:bg-[#005143] text-white font-bold text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                <Link to="/agendamento" className="w-full py-3.5 bg-[#006B5A] hover:bg-[#005143] text-white font-bold text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md">
                   <span>📅</span>
                   <span>Agendar Visita Presencial</span>
-                </button>
+                </Link>
               </div>
 
               {/* Canal de Atendimento Direto */}
