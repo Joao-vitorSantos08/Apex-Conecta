@@ -96,7 +96,7 @@ export const PaginaInicial = () => {
         {/* Conteúdo Centralizado */}
         <div className="relative z-10 max-w-3xl mx-auto space-y-6">
           <span className="text-xs uppercase tracking-widest text-[#00D1B2] font-bold">
-            EXCLUSIVIDADE EM CADA DETALHE
+            EXCELÊNCIA IMOBILIÁRIA
           </span>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
@@ -105,7 +105,7 @@ export const PaginaInicial = () => {
 
           <div className="pt-2">
             <button className="px-8 py-3.5 bg-white text-[#0A2540] hover:bg-gray-100 font-bold text-sm rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
-              Explorar Propriedades
+              Explorar Coleções
             </button>
           </div>
         </div>
@@ -217,7 +217,7 @@ export const PaginaInicial = () => {
               </h2>
 
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-lg">
-                Com anos de experiência no mercado de alto padrão em SP, entregamos eficiência, segurança e transparência em cada transação de imóvel.
+                Com anos de experiência no mercado de São Paulo e Barueri, a Apex conecta você com segurança e transparência em cada etapa da sua jornada.
               </p>
 
               {/* Números de Impacto (Estatísticas Mint Green) */}
