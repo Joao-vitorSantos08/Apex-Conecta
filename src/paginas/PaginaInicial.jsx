@@ -71,7 +71,7 @@ export const PaginaInicial = () => {
             <Link to="/" className="text-[#0A2540] font-bold border-b-2 border-[#0A2540] pb-1">Home</Link>
             <Link to="/imoveis" className="hover:text-[#0A2540] transition-colors">Imóveis</Link>
             <a href="#contato" className="hover:text-[#0A2540] transition-colors">Contato</a>
-            <a href="#sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</a>
+            <Link to="/sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</Link>
           </nav>
 
           {/* Botão Anunciar Imóvel (Pill Shape Deep Navy) */}

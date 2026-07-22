@@ -5,6 +5,7 @@ import { CatalogoImoveis } from '../paginas/CatalogoImoveis';
 import { DetalhesImovel } from '../paginas/DetalhesImovel';
 import { AgendamentoVisita } from '../paginas/AgendamentoVisita';
 import { AnunciarImovel } from '../paginas/AnunciarImovel';
+import { SobreNos } from '../paginas/SobreNos';
 
 /**
  * Mapeamento centralizado de rotas da aplicação (React Router DOM).
@@ -18,6 +19,7 @@ export const GerenciadorDeRotas = () => {
         <Route path="/imovel/:id" element={<DetalhesImovel />} />
         <Route path="/agendamento" element={<AgendamentoVisita />} />
         <Route path="/anunciar" element={<AnunciarImovel />} />
+        <Route path="/sobre" element={<SobreNos />} />
         {/* Outras rotas serão adicionadas sob solicitação explícita do usuário */}
       </Routes>
     </BrowserRouter>
