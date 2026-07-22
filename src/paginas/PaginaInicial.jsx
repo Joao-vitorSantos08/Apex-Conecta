@@ -1,161 +1,320 @@
-import React from 'react';
-import { Cabecalho, Rodape } from '../componentes/layout/Navegacao';
-import { FiltroDeBusca } from '../componentes/imoveis/FiltroDeBusca';
-import { GridImoveis } from '../componentes/imoveis/GridImoveis';
-import { imoveisDestaque, estatisticasPlataforma } from '../servicos/dadosImoveis';
-import { Botao } from '../componentes/comuns/Botao';
-import { ShieldCheck, Award, Key, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, MapPin, ArrowUpRight } from 'lucide-react';
 
-/**
- * Página Principal (Home) fiel ao projeto Apex Conecta Imóveis Platform do Google Stitch.
- */
+// Dados dos cards do carrossel "Nossas Coleções" fiéis à imagem do Stitch
+const colecoesImoveis = [
+  {
+    id: 1,
+    titulo: "Residencial Penthouse Sky",
+    localizacao: "Moema, São Paulo",
+    preco: "R$ 4.200.000",
+    imagem: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+    tags: ["COBERTURA", "VENDA"]
+  },
+  {
+    id: 2,
+    titulo: "Modern House Alphaville",
+    localizacao: "Alphaville, Barueri",
+    preco: "R$ 8.900.000",
+    imagem: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+    tags: ["MANDATO", "VENDA"]
+  },
+  {
+    id: 3,
+    titulo: "Loft Urbano Itaim",
+    localizacao: "Itaim Bibi, São Paulo",
+    preco: "R$ 12.500/mês",
+    imagem: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80",
+    tags: ["LOFT", "ALUGUEL"]
+  },
+  {
+    id: 4,
+    titulo: "Villa Jardins Horizon",
+    localizacao: "Jardins, São Paulo",
+    preco: "R$ 11.800.000",
+    imagem: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+    tags: ["MANSÃO", "VENDA"]
+  }
+];
+
 export const PaginaInicial = () => {
-  const handleBuscar = (filtros) => {
-    console.log("Filtro aplicado:", filtros);
+  const [indiceCarrossel, setIndiceCarrossel] = useState(0);
+
+  const carrosselAnterior = () => {
+    setIndiceCarrossel((prev) => (prev === 0 ? colecoesImoveis.length - 3 : prev - 1));
+  };
+
+  const carrosselProximo = () => {
+    setIndiceCarrossel((prev) => (prev >= colecoesImoveis.length - 3 ? 0 : prev + 1));
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-background)]">
-      <Cabecalho />
-
-      {/* Hero Section Imersiva com Filtro de Busca */}
-      <section className="relative pt-16 pb-24 md:pt-24 md:pb-32 bg-[var(--color-primary)] text-white overflow-hidden">
-        {/* Background Pattern suave */}
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#00d1b2_1px,transparent_1px)] [background-size:16px_16px]" />
-
-        <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-14">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white/10 text-[var(--color-secondary)] mb-4 border border-white/10">
-              Barueri • Alphaville • São Paulo
+    <div className="min-h-screen flex flex-col bg-white font-sans text-slate-900 antialiased selection:bg-[#00D1B2] selection:text-white">
+      
+      {/* 1. NAVBAR SUPERIOR (EXATAMENTE IGUAL À IMAGEM DO STITCH) */}
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+        <div className="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
+          
+          {/* Logo Apex Conecta */}
+          <div className="flex items-center gap-2 cursor-pointer">
+            <div className="w-9 h-9 rounded-lg bg-[#0A2540] text-[#00D1B2] flex items-center justify-center font-black text-xl tracking-tighter">
+              A
+            </div>
+            <span className="text-xl font-bold tracking-tight text-[#0A2540]">
+              Apex <span className="font-extrabold text-[#0A2540]">Conecta</span>
             </span>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Sua Conexão com os Imóveis mais Exclusivos do Brasil.
-            </h1>
-            <p className="mt-4 text-base md:text-lg text-gray-300 font-normal leading-relaxed">
-              Curadoria minuciosa de residências de alto padrão, penthouses e mansões para clientes exigentes que buscam confidencialidade e precisão.
-            </p>
           </div>
 
-          {/* Filtro Flutuante */}
-          <FiltroDeBusca onBuscar={handleBuscar} />
+          {/* Links Centrais de Navegação */}
+          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-700">
+            <a href="#" className="text-[#0A2540] font-bold border-b-2 border-[#0A2540] pb-1">Home</a>
+            <a href="#colecoes" className="hover:text-[#0A2540] transition-colors">Imóveis</a>
+            <a href="#sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</a>
+            <a href="#contato" className="hover:text-[#0A2540] transition-colors">Nosso Time</a>
+          </nav>
+
+          {/* Botão Encontrar Imóvel (Pill Shape Deep Navy) */}
+          <button className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md active:scale-95 cursor-pointer">
+            Encontrar Imóvel
+          </button>
+        </div>
+      </header>
+
+      {/* 2. HERO SECTION COM BACKGROUND DE APARTAMENTO DE LUXO E BOTÃO CENTRALIZADO */}
+      <section className="relative min-h-[75vh] flex flex-col items-center justify-center text-center text-white px-4 overflow-hidden">
+        {/* Background Imersivo com Overlay Escuro Gradiente */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90"
+            alt="Apex Conecta Luxury Interior"
+            className="w-full h-full object-cover"
+          />
+          {/* Overlay suave para legibilidade do texto */}
+          <div className="absolute inset-0 bg-black/45" />
+        </div>
+
+        {/* Conteúdo Centralizado */}
+        <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+          <span className="text-xs uppercase tracking-widest text-[#00D1B2] font-bold">
+            EXCLUSIVIDADE EM CADA DETALHE
+          </span>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+            O Imóvel Perfeito para o Seu Momento de Vida
+          </h1>
+
+          <div className="pt-2">
+            <button className="px-8 py-3.5 bg-white text-[#0A2540] hover:bg-gray-100 font-bold text-sm rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+              Explorar Propriedades
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Seção de Estatísticas (Quiet Luxury) */}
-      <section className="bg-white border-y border-gray-100 py-10">
-        <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {estatisticasPlataforma.map((item, idx) => (
-              <div key={idx} className="space-y-1">
-                <span className="text-3xl md:text-4xl font-extrabold text-[var(--color-primary)]">
-                  {item.valor}
-                </span>
-                <p className="text-xs text-[var(--color-on-surface-variant)] uppercase tracking-wider font-medium">
-                  {item.rotulo}
-                </p>
+      {/* 3. SEÇÃO NOSSAS COLEÇÕES COM CARROSSEL INTERATIVO (EXATAMENTE COMO NO STITCH) */}
+      <section id="colecoes" className="py-20 bg-white">
+        <div className="max-w-[1280px] mx-auto px-6">
+          
+          {/* Cabeçalho das Coleções + Controles do Carrossel */}
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <h2 className="text-3xl font-extrabold text-[#0A2540] tracking-tight">
+                Nossas Coleções
+              </h2>
+              <p className="text-xs text-gray-500 mt-1 max-w-lg">
+                Uma seleção exclusiva dos melhores imóveis disponíveis nas regiões mais valorizadas de SP e Barueri.
+              </p>
+            </div>
+
+            {/* Botões do Carrossel (Setas Circular Mint Green / Grey) */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={carrosselAnterior}
+                aria-label="Anterior"
+                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer active:scale-90"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                onClick={carrosselProximo}
+                aria-label="Próximo"
+                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer active:scale-90"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
+
+          {/* Grid/Carrossel de Imóveis (3 Cards por Visão) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {colecoesImoveis.slice(indiceCarrossel, indiceCarrossel + 3).map((imovel) => (
+              <div
+                key={imovel.id}
+                className="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-lg cursor-pointer transform transition-all duration-300 hover:-translate-y-1.5"
+              >
+                {/* Imagem de Fundo do Card */}
+                <img
+                  src={imovel.imagem}
+                  alt={imovel.titulo}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+
+                {/* Overlay Escuro com Gradiente na Imagem */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                {/* Badges no Canto Superior Esquerdo */}
+                <div className="absolute top-4 left-4 flex gap-1.5 z-10">
+                  {imovel.tags.map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className={`px-2.5 py-1 text-[10px] font-extrabold uppercase rounded-md tracking-wider ${
+                        tag === 'VENDA' || tag === 'ALUGUEL'
+                          ? 'bg-white/20 backdrop-blur-md text-white'
+                          : 'bg-[#00D1B2] text-white'
+                      }`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Informações Inferiores sobre a Imagem */}
+                <div className="absolute bottom-5 left-5 right-5 text-white z-10 space-y-1.5">
+                  <h3 className="text-xl font-bold tracking-tight group-hover:text-[#00D1B2] transition-colors">
+                    {imovel.titulo}
+                  </h3>
+
+                  <div className="flex items-center gap-1 text-xs text-gray-300">
+                    <MapPin size={14} className="text-[#00D1B2]" />
+                    <span>{imovel.localizacao}</span>
+                  </div>
+
+                  <div className="pt-2 flex items-center justify-between">
+                    <span className="text-lg font-extrabold text-[#00D1B2]">
+                      {imovel.preco}
+                    </span>
+                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-[#00D1B2] transition-colors">
+                      <ArrowUpRight size={18} />
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* Vitrine de Imóveis em Destaque */}
-      <div id="destaques">
-        <GridImoveis
-          imoveis={imoveisDestaque}
-          subtitulo="Portfólio Selecionado"
-          titulo="Propriedades em Destaque"
-        />
-      </div>
-
-      {/* Seção Sobre / Diferenciais da Apex */}
-      <section id="sobre" className="py-20 bg-white">
-        <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 4. SEÇÃO INSTITUCIONAL DEEP NAVY (ESPECIALISTAS EM REALIZAR SONHOS) */}
+      <section id="sobre" className="py-24 bg-[#0A2540] text-white relative overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Imagem Arquitetônica */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+            
+            {/* Texto & Estatísticas no Lado Esquerdo */}
+            <div className="lg:col-span-6 space-y-8">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-snug">
+                Especialistas em realizar sonhos de alto padrão.
+              </h2>
+
+              <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-lg">
+                Com anos de experiência no mercado de alto padrão em SP, entregamos eficiência, segurança e transparência em cada transação de imóvel.
+              </p>
+
+              {/* Números de Impacto (Estatísticas Mint Green) */}
+              <div className="grid grid-cols-2 gap-8 pt-4 border-t border-white/10">
+                <div>
+                  <span className="text-4xl sm:text-5xl font-extrabold text-[#00D1B2] tracking-tight block">
+                    +1500
+                  </span>
+                  <span className="text-xs uppercase tracking-widest text-gray-300 font-semibold mt-1 block">
+                    SONHOS REALIZADOS
+                  </span>
+                </div>
+
+                <div>
+                  <span className="text-4xl sm:text-5xl font-extrabold text-[#00D1B2] tracking-tight block">
+                    98%
+                  </span>
+                  <span className="text-xs uppercase tracking-widest text-gray-300 font-semibold mt-1 block">
+                    SATISFAÇÃO
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Imagem Arquitetônica com Arredondamento Assimétrico (Smooth Rounded Block) */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <div className="relative rounded-[32px] overflow-hidden shadow-2xl max-w-md w-full aspect-[4/3] border border-white/10">
                 <img
-                  src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80"
-                  alt="Arquitetura de luxo Apex"
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+                  alt="Apex Conecta Especialistas"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 hidden sm:block bg-[var(--color-primary)] text-white p-6 rounded-xl shadow-xl max-w-xs">
-                <span className="text-2xl font-bold text-[var(--color-secondary)]">100%</span>
-                <p className="text-xs text-gray-300 mt-1">Transações com acompanhamento jurídico completo.</p>
-              </div>
             </div>
 
-            {/* Conteúdo Institucional */}
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs uppercase tracking-widest text-[var(--color-tertiary)] font-bold">
-                Por que a Apex Conecta?
+          </div>
+        </div>
+      </section>
+
+      {/* 5. RODAPÉ DEEP NAVY (EXATAMENTE IGUAL À IMAGEM DO STITCH) */}
+      <footer id="contato" className="bg-[#0A2540] text-white border-t border-white/10 pt-16 pb-10">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12">
+            
+            {/* Coluna 1: Marca & Descrição */}
+            <div className="space-y-4 md:col-span-2">
+              <span className="text-xl font-bold tracking-tight text-white block">
+                Apex Conecta
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-primary)] tracking-tight leading-snug">
-                Excelência Operacional e Inteligência de Mercado no Segmento Imobiliário.
-              </h2>
-              <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-                Nossa atuação vai além da intermediação tradicional. Combinamos inteligência de dados locais em São Paulo e Barueri com uma rede privada de investidores e famílias de altíssimo patrimônio.
+              <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
+                Uma imobiliária focada no mercado imobiliário de luxo, conectando pessoas aos melhores endereços de São Paulo e Região.
               </p>
-
-              <div className="space-y-4 pt-2">
-                <div className="flex gap-4 items-start">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-surface-container)] flex items-center justify-center shrink-0 text-[var(--color-tertiary)]">
-                    <ShieldCheck size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--color-primary)]">Sigilo & Off-Market</h4>
-                    <p className="text-xs text-gray-500 mt-0.5">Acesso exclusivo a propriedades que não estão publicadas nos portais convencionais.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4 items-start">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-surface-container)] flex items-center justify-center shrink-0 text-[var(--color-tertiary)]">
-                    <Award size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--color-primary)]">Avaliação de Ativos</h4>
-                    <p className="text-xs text-gray-500 mt-0.5">Laudos precisos considerando métricas de valorização e potencial arquitetônico.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4 items-start">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-surface-container)] flex items-center justify-center shrink-0 text-[var(--color-tertiary)]">
-                    <Key size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--color-primary)]">Assessoria Concierge</h4>
-                    <p className="text-xs text-gray-500 mt-0.5">Acompanhamento completo do primeiro atendimento até a entrega das chaves.</p>
-                  </div>
-                </div>
+              {/* Ícones de Redes Sociais */}
+              <div className="flex gap-3 pt-2">
+                <a href="#" aria-label="Facebook" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#00D1B2] transition-colors">
+                  <Facebook size={16} />
+                </a>
+                <a href="#" aria-label="Instagram" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#00D1B2] transition-colors">
+                  <Instagram size={16} />
+                </a>
               </div>
             </div>
+
+            {/* Coluna 2: Navegação */}
+            <div>
+              <h4 className="text-xs uppercase tracking-widest font-bold text-gray-400 mb-4">
+                Navegação
+              </h4>
+              <ul className="space-y-2.5 text-xs text-gray-300 font-medium">
+                <li><a href="#" className="hover:text-[#00D1B2] transition-colors">Home</a></li>
+                <li><a href="#colecoes" className="hover:text-[#00D1B2] transition-colors">Imóveis</a></li>
+                <li><a href="#sobre" className="hover:text-[#00D1B2] transition-colors">Contato</a></li>
+                <li><a href="#sobre" className="hover:text-[#00D1B2] transition-colors">Sobre Nós</a></li>
+              </ul>
+            </div>
+
+            {/* Coluna 3: Links */}
+            <div>
+              <h4 className="text-xs uppercase tracking-widest font-bold text-gray-400 mb-4">
+                Links
+              </h4>
+              <ul className="space-y-2.5 text-xs text-gray-300 font-medium">
+                <li><a href="#" className="hover:text-[#00D1B2] transition-colors">Trabalhe conosco</a></li>
+                <li><a href="#" className="hover:text-[#00D1B2] transition-colors">Política de Privacidade</a></li>
+              </ul>
+            </div>
+
+          </div>
+
+          {/* Linha Inferior com Copyright */}
+          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 gap-2">
+            <p>© 2026 Apex Conecta Imóveis. Todos os direitos reservados.</p>
+            <p>Design original do Google Stitch</p>
           </div>
         </div>
-      </section>
+      </footer>
 
-      {/* Banner de Chamada para Ação (CTA) */}
-      <section id="contato" className="py-16 bg-[var(--color-primary)] text-white">
-        <div className="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl space-y-6">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Deseja anunciar ou adquirir um imóvel de alto padrão?
-          </h2>
-          <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-            Nossos consultores sêniores estão prontos para oferecer um atendimento personalizado e discreto.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row justify-center gap-4">
-            <Botao
-              texto="Falar com um Consultor Privé"
-              variante="primario"
-              tamanho="lg"
-              iconeDireita={<ArrowRight size={18} />}
-            />
-          </div>
-        </div>
-      </section>
-
-      <Rodape />
     </div>
   );
 };
