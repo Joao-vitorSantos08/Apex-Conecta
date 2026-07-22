@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MapPin, ArrowUpRight } from 'lucide-react';
 
 // Dados dos cards do carrossel "Nossas Coleções" fiéis à imagem do Stitch
@@ -56,27 +57,27 @@ export const PaginaInicial = () => {
         <div className="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
           
           {/* Logo Apex Conecta */}
-          <div className="flex items-center gap-2 cursor-pointer">
+          <Link to="/" className="flex items-center gap-2 cursor-pointer">
             <div className="w-9 h-9 rounded-lg bg-[#0A2540] text-[#00D1B2] flex items-center justify-center font-black text-xl tracking-tighter">
               A
             </div>
             <span className="text-xl font-bold tracking-tight text-[#0A2540]">
               Apex <span className="font-extrabold text-[#0A2540]">Conecta</span>
             </span>
-          </div>
+          </Link>
 
           {/* Links Centrais de Navegação */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-700">
-            <a href="#" className="text-[#0A2540] font-bold border-b-2 border-[#0A2540] pb-1">Home</a>
-            <a href="#colecoes" className="hover:text-[#0A2540] transition-colors">Imóveis</a>
+            <Link to="/" className="text-[#0A2540] font-bold border-b-2 border-[#0A2540] pb-1">Home</Link>
+            <Link to="/imoveis" className="hover:text-[#0A2540] transition-colors">Imóveis</Link>
+            <a href="#contato" className="hover:text-[#0A2540] transition-colors">Contato</a>
             <a href="#sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</a>
-            <a href="#contato" className="hover:text-[#0A2540] transition-colors">Nosso Time</a>
           </nav>
 
           {/* Botão Encontrar Imóvel (Pill Shape Deep Navy) */}
-          <button className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md active:scale-95 cursor-pointer">
+          <Link to="/imoveis" className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md active:scale-95 cursor-pointer inline-flex items-center">
             Encontrar Imóvel
-          </button>
+          </Link>
         </div>
       </header>
 
