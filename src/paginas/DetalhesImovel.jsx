@@ -40,7 +40,7 @@ export const DetalhesImovel = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased flex flex-col justify-between selection:bg-[#00D1B2] selection:text-white">
-      
+
       {/* HEADER COERENTE COM STITCH */}
       <header className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
         <div className="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
@@ -60,7 +60,7 @@ export const DetalhesImovel = () => {
             <a href="#" className="hover:text-[#0A2540] transition-colors">Sobre nós</a>
           </nav>
 
-          <Link to="/imoveis" className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md">
+          <Link to="/anunciar" className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md">
             Anunciar Imóvel
           </Link>
         </div>
@@ -68,7 +68,7 @@ export const DetalhesImovel = () => {
 
       {/* ÁREA PRINCIPAL DOS DETALHES */}
       <main className="max-w-[1280px] mx-auto px-6 py-8 flex-grow w-full space-y-6">
-        
+
         {/* BREADCRUMBS (CAMINHO DE NAVEGAÇÃO) */}
         <div className="flex items-center gap-2 text-xs font-bold text-gray-400">
           <Link to="/imoveis" className="hover:text-[#0a2540] transition-colors">{imovel.finalidade || "Comprar"}</Link>
@@ -106,7 +106,7 @@ export const DetalhesImovel = () => {
 
         {/* CONTAINER DA GALERIA E COLUNA LATERAL DE VALORES */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* GALERIA DE IMAGENS (LADO ESQUERDO) */}
           <div className="lg:col-span-8 space-y-4">
             <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-sm bg-black group">
@@ -146,9 +146,8 @@ export const DetalhesImovel = () => {
                 <button
                   key={idx}
                   onClick={() => setImagemAtivaIdx(idx)}
-                  className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 cursor-pointer transition-all ${
-                    imagemAtivaIdx === idx ? 'border-[#00D1B2] scale-[1.02] shadow-sm' : 'border-transparent opacity-70 hover:opacity-100'
-                  }`}
+                  className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 cursor-pointer transition-all ${imagemAtivaIdx === idx ? 'border-[#00D1B2] scale-[1.02] shadow-sm' : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
                 >
                   <img src={imgUrl} alt="Miniatura Imóvel" className="w-full h-full object-cover" />
                   <div className="absolute bottom-2 left-2 right-2 bg-black/60 backdrop-blur-sm text-[10px] text-white py-0.5 rounded text-center uppercase tracking-wider font-semibold">
@@ -161,10 +160,10 @@ export const DetalhesImovel = () => {
 
           {/* PAINEL DE VALORES E AGENDAMENTO (COLUNA LATERAL) */}
           <div className="lg:col-span-4 space-y-6">
-            
+
             {/* Bloco de Agendamento e Valores */}
             <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 space-y-6">
-              
+
               {/* Valor de Venda */}
               <div className="space-y-1.5">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 block">
@@ -241,7 +240,7 @@ export const DetalhesImovel = () => {
                   Ricardo Mendes
                 </span>
                 <span className="text-xs text-gray-300 block">
-                  Especialista em Alphaville
+                  Especialista em casa e Apartamentos Alphaville
                 </span>
               </div>
             </div>

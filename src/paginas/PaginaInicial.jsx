@@ -74,9 +74,9 @@ export const PaginaInicial = () => {
             <a href="#sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</a>
           </nav>
 
-          {/* Botão Encontrar Imóvel (Pill Shape Deep Navy) */}
-          <Link to="/imoveis" className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md active:scale-95 cursor-pointer inline-flex items-center">
-            Encontrar Imóvel
+          {/* Botão Anunciar Imóvel (Pill Shape Deep Navy) */}
+          <Link to="/anunciar" className="px-6 py-2.5 bg-[#0A2540] hover:bg-[#06182b] text-white text-xs font-bold rounded-full transition-all duration-200 shadow-md active:scale-95 cursor-pointer inline-flex items-center">
+            Anunciar Imóvel
           </Link>
         </div>
       </header>
