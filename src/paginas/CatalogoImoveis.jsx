@@ -85,7 +85,7 @@ export const CatalogoImoveis = () => {
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-700">
             <Link to="/" className="hover:text-[#0A2540] transition-colors">Home</Link>
             <Link to="/imoveis" className="text-[#0A2540] font-bold border-b-2 border-[#0A2540] pb-1">Imóveis</Link>
-            <a href="#" className="hover:text-[#0A2540] transition-colors">Contato</a>
+            <Link to="/contato" className="hover:text-[#0A2540] transition-colors">Contato</Link>
             <Link to="/sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</Link>
           </nav>
 

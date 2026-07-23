@@ -70,8 +70,8 @@ export const PaginaInicial = () => {
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-700">
             <Link to="/" className="text-[#0A2540] font-bold border-b-2 border-[#0A2540] pb-1">Home</Link>
             <Link to="/imoveis" className="hover:text-[#0A2540] transition-colors">Imóveis</Link>
-            <a href="#contato" className="hover:text-[#0A2540] transition-colors">Contato</a>
             <Link to="/sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</Link>
+            <Link to="/contato" className="hover:text-[#0A2540] transition-colors">Contato</Link>
           </nav>
 
           {/* Botão Anunciar Imóvel (Pill Shape Deep Navy) */}
@@ -81,33 +81,35 @@ export const PaginaInicial = () => {
         </div>
       </header>
 
-      {/* 2. HERO SECTION COM BACKGROUND DE APARTAMENTO DE LUXO E BOTÃO CENTRALIZADO */}
-      <section className="relative min-h-[75vh] flex flex-col items-center justify-center text-center text-white px-4 overflow-hidden">
-        {/* Background Imersivo com Overlay Escuro Gradiente */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90"
-            alt="Apex Conecta Luxury Interior"
-            className="w-full h-full object-cover"
-          />
-          {/* Overlay suave para legibilidade do texto */}
-          <div className="absolute inset-0 bg-black/45" />
-        </div>
+      {/* 2. HERO SECTION COM CARD ARREDONDADO FLUTUANTE (HOME PREMIUM REDESENHADA) */}
+      <section className="max-w-[1280px] mx-auto px-6 pt-6 pb-2">
+        <div className="relative overflow-hidden rounded-[32px] min-h-[60vh] sm:min-h-[70vh] flex flex-col items-center justify-center text-center text-white px-6 shadow-xl border border-gray-100/10">
+          {/* Background Imersivo com Overlay Escuro */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90"
+              alt="Apex Conecta Luxury Interior"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/40" />
+          </div>
 
-        {/* Conteúdo Centralizado */}
-        <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-          <span className="text-xs uppercase tracking-widest text-[#00D1B2] font-bold">
-            EXCELÊNCIA IMOBILIÁRIA
-          </span>
+          {/* Conteúdo Centralizado */}
+          <div className="relative z-10 max-w-3xl mx-auto space-y-6 flex flex-col items-center">
+            <span className="text-xs uppercase tracking-widest text-[#00D1B2] font-bold">
+              EXCELÊNCIA IMOBILIÁRIA
+            </span>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-            O Imóvel Perfeito para o Seu Momento de Vida
-          </h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight max-w-2xl">
+              O Imóvel Perfeito para o Seu Momento de Vida
+            </h1>
 
-          <div className="pt-2">
-            <button className="px-8 py-3.5 bg-white text-[#0A2540] hover:bg-gray-100 font-bold text-sm rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
-              Explorar Coleções
-            </button>
+            <div className="pt-2">
+              <Link to="/imoveis" className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-[#0A2540] hover:bg-gray-100 font-bold text-sm rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+                <span>Explorar Coleções</span>
+                <ChevronRight size={16} className="text-[#00D1B2]" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -244,9 +246,9 @@ export const PaginaInicial = () => {
               </div>
             </div>
 
-            {/* Imagem Arquitetônica com Arredondamento Assimétrico (Smooth Rounded Block) */}
+            {/* Imagem Arquitetônica com Arredondamento Assimétrico e Inclinação Premium */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="relative rounded-[32px] overflow-hidden shadow-2xl max-w-md w-full aspect-[4/3] border border-white/10">
+              <div className="relative rounded-[32px] overflow-hidden shadow-2xl max-w-md w-full aspect-[4/3] border border-white/10 transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
                 <img
                   src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
                   alt="Apex Conecta Especialistas"
@@ -260,7 +262,7 @@ export const PaginaInicial = () => {
       </section>
 
       {/* 5. RODAPÉ DEEP NAVY (EXATAMENTE IGUAL À IMAGEM DO STITCH) */}
-      <footer id="contato" className="bg-[#0A2540] text-white border-t border-white/10 pt-16 pb-10">
+      <footer className="bg-[#0A2540] text-white border-t border-white/10 pt-16 pb-10">
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12">
             
@@ -295,10 +297,10 @@ export const PaginaInicial = () => {
                 Navegação
               </h4>
               <ul className="space-y-2.5 text-xs text-gray-300 font-medium">
-                <li><a href="#" className="hover:text-[#00D1B2] transition-colors">Home</a></li>
-                <li><a href="#colecoes" className="hover:text-[#00D1B2] transition-colors">Imóveis</a></li>
-                <li><a href="#sobre" className="hover:text-[#00D1B2] transition-colors">Contato</a></li>
-                <li><a href="#sobre" className="hover:text-[#00D1B2] transition-colors">Sobre Nós</a></li>
+                <li><Link to="/" className="hover:text-[#00D1B2] transition-colors">Home</Link></li>
+                <li><Link to="/imoveis" className="hover:text-[#00D1B2] transition-colors">Imóveis</Link></li>
+                <li><Link to="/contato" className="hover:text-[#00D1B2] transition-colors">Contato</Link></li>
+                <li><Link to="/sobre" className="hover:text-[#00D1B2] transition-colors">Sobre Nós</Link></li>
               </ul>
             </div>
 

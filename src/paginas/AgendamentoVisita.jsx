@@ -61,7 +61,7 @@ export const AgendamentoVisita = () => {
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-700">
             <Link to="/" className="hover:text-[#0A2540] transition-colors">Home</Link>
             <Link to="/imoveis" className="hover:text-[#0A2540] transition-colors">Imóveis</Link>
-            <a href="#" className="hover:text-[#0A2540] transition-colors">Contato</a>
+            <Link to="/contato" className="hover:text-[#0A2540] transition-colors">Contato</Link>
             <Link to="/sobre" className="hover:text-[#0A2540] transition-colors">Sobre nós</Link>
           </nav>
 
